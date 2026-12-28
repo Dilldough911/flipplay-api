@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login — FlipPlay</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+    <header id="app-navbar" class="sticky top-0 z-30 bg-slate-950/90 backdrop-blur border-b border-slate-800"></header>
+
+    <main class="flex-1 flex items-center justify-center px-4 py-10">
+        <div class="w-full max-w-md space-y-5">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl space-y-6">
+                <div>
+                    <h1 class="text-2xl font-bold text-white">Masuk ke FlipPlay</h1>
+                    <p class="text-sm text-slate-400 mt-1">
+                        Gunakan akun FlipPlay kamu untuk mengakses koleksi pribadi atau Creator Studio.
+                    </p>
+                </div>
+
+                <div id="login-alert" class="hidden"></div>
+
+                <form id="login-form" class="space-y-4" novalidate>
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-slate-300 mb-1.5">Email</label>
+                        <input id="email" name="email" type="email" autocomplete="email" placeholder="nama@flipplay.test"
+                            class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500">
+                        <p id="error-email" class="text-rose-400 text-xs mt-1 min-h-[1rem]"></p>
+                    </div>
+
+                    <div>
+                        <label for="password" class="block text-sm font-medium text-slate-300 mb-1.5">Password</label>
+                        <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Masukkan password"
+                            class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500">
+                        <p id="error-password" class="text-rose-400 text-xs mt-1 min-h-[1rem]"></p>
+                    </div>
+
+                    <button id="login-submit-btn" type="submit"
+                        class="w-full bg-violet-600 hover:bg-violet-500 text-white font-semibold py-2.5 px-4 rounded-xl text-sm transition disabled:opacity-50">
+                        Login
+                    </button>
+                </form>
+
+                <p class="text-center text-sm text-slate-400">
+                    Belum punya akun?
+                    <a href="./register.html" class="text-violet-400 hover:text-violet-300 font-medium">Daftar sekarang</a>
+                </p>
+            </div>
+
+            <!-- Akun Demo Info -->
+            <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-4 text-xs text-slate-300 space-y-2">
+                <p class="font-semibold text-slate-200">Akun Demo (Hasil Seeder):</p>
+                <div class="flex items-center justify-between gap-2 bg-slate-950/70 rounded-lg px-3 py-2 border border-slate-800">
+                    <div>
+                        <span class="text-sky-400 font-semibold">[user]</span>
+                        <span class="ml-1">john@flipplay.test / password123</span>
+                    </div>
+                    <button type="button" data-fill-email="john@flipplay.test" data-fill-password="password123"
+                        class="text-violet-400 hover:underline shrink-0">Isi</button>
+                </div>
+                <div class="flex items-center justify-between gap-2 bg-slate-950/70 rounded-lg px-3 py-2 border border-slate-800">
+                    <div>
+                        <span class="text-fuchsia-400 font-semibold">[creator]</span>
+                        <span class="ml-1">creator@flipplay.test / password123</span>
+                    </div>
+                    <button type="button" data-fill-email="creator@flipplay.test" data-fill-password="password123"
+                        class="text-violet-400 hover:underline shrink-0">Isi</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script type="module" src="./js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlipPlay — Katalog Hiburan Digital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+    <header id="app-navbar" class="sticky top-0 z-30 bg-slate-950/90 backdrop-blur border-b border-slate-800"></header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 space-y-6">
+        <!-- Hero & Filter -->
+        <section class="bg-gradient-to-br from-slate-900 via-slate-900 to-violet-950/40 border border-slate-800 rounded-2xl p-6 space-y-5">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                    <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">Katalog Konten FlipPlay</h1>
+                    <p class="text-sm text-slate-400 mt-1">
+                        Platform streaming video dan digital reading terpadu untuk anime, drama, manga, dan light novel. Login untuk menyimpan ke koleksi pribadimu.
+                    </p>
+                </div>
+
+                <div class="inline-flex bg-slate-950/80 border border-slate-800 rounded-xl p-1 self-start">
+                    <button id="tab-catalog" type="button"
+                        class="px-3.5 py-1.5 rounded-lg text-sm font-medium bg-violet-600 text-white transition">
+                        Semua Katalog
+                    </button>
+                    <button id="tab-collection" type="button"
+                        class="px-3.5 py-1.5 rounded-lg text-sm font-medium text-slate-300 hover:text-white transition">
+                        Koleksi Saya
+                    </button>
+                </div>
+            </div>
+
+            <form id="filter-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                <input id="filter-search" type="text" placeholder="Cari judul konten..."
+                    class="lg:col-span-2 bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500">
+
+                <select id="filter-type"
+                    class="bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-violet-500">
+                    <option value="">Semua Jenis</option>
+                    <option value="Anime">Anime</option>
+                    <option value="Drama">Drama</option>
+                    <option value="Manga">Manga</option>
+                    <option value="Light Novel">Light Novel</option>
+                </select>
+
+                <input id="filter-genre" type="text" placeholder="Filter genre (misal: Fantasy)"
+                    class="bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500">
+
+                <div class="flex gap-2">
+                    <button id="filter-submit-btn" type="submit"
+                        class="flex-1 bg-violet-600 hover:bg-violet-500 text-white text-sm font-medium px-4 py-2 rounded-xl transition disabled:opacity-50">
+                        Cari
+                    </button>
+                    <button id="filter-reset-btn" type="button"
+                        class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-medium px-3 py-2 rounded-xl transition">
+                        Reset
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Alert / Flash Banner -->
+        <div id="home-alert" class="hidden"></div>
+
+        <!-- Status & Refresh -->
+        <div class="flex items-center justify-between gap-4">
+            <p id="status-message" class="text-sm text-slate-400">Memuat katalog...</p>
+            <button id="refresh-btn" type="button"
+                class="text-sm text-violet-400 hover:text-violet-300 font-medium transition disabled:opacity-50">
+                Muat Ulang
+            </button>
+        </div>
+
+        <!-- Grid Konten -->
+        <section id="media-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></section>
+
+        <!-- Pagination -->
+        <div id="pagination" class="flex items-center justify-center gap-3 pt-2"></div>
+    </main>
+
+    <!-- Modal Detail Media -->
+    <div id="detail-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl">
+            <div id="modal-cover-wrapper" class="bg-slate-950 h-60 flex items-center justify-center overflow-hidden"></div>
+            <div class="p-6 space-y-4">
+                <div class="flex items-start justify-between gap-3">
+                    <div>
+                        <h2 id="modal-title" class="text-xl font-bold text-white"></h2>
+                        <p id="modal-meta" class="text-xs text-slate-400 mt-1"></p>
+                    </div>
+                    <button id="modal-close-btn" type="button"
+                        class="text-slate-400 hover:text-white text-sm px-2.5 py-1 rounded-lg bg-slate-800">
+                        Tutup
+                    </button>
+                </div>
+                <p id="modal-description" class="text-sm text-slate-300 leading-relaxed"></p>
+                <div id="modal-file-url-box" class="hidden bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs space-y-1">
+                    <span class="text-slate-400 block">URL File Cover dari API:</span>
+                    <a id="modal-file-url" href="#" target="_blank" rel="noopener noreferrer"
+                        class="text-violet-400 hover:underline break-all"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="./js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creator Studio — FlipPlay</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+    <header id="app-navbar" class="sticky top-0 z-30 bg-slate-950/90 backdrop-blur border-b border-slate-800"></header>
+
+    <main id="studio-wrapper" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 space-y-8">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+                <span class="inline-block text-xs font-semibold uppercase tracking-wider text-fuchsia-300 bg-fuchsia-500/15 border border-fuchsia-500/30 px-2.5 py-0.5 rounded-full mb-2">
+                    Creator Only
+                </span>
+                <h1 class="text-2xl sm:text-3xl font-bold text-white">FlipPlay Creator Studio</h1>
+                <p class="text-sm text-slate-400 mt-1">
+                    Kelola konten media FlipPlay: tambah konten baru, unggah cover gambar, ubah, atau hapus konten.
+                </p>
+            </div>
+            <a href="./index.html"
+                class="self-start text-sm bg-slate-800 hover:bg-slate-700 text-slate-200 px-4 py-2 rounded-xl transition">
+                Lihat Katalog Publik
+            </a>
+        </div>
+
+        <div id="studio-alert" class="hidden"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Form Tambah / Edit Konten -->
+            <section class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-5">
+                <div class="flex items-center justify-between gap-2">
+                    <h2 id="form-heading" class="text-lg font-bold text-white">Tambah Konten Baru</h2>
+                    <button id="cancel-edit-btn" type="button"
+                        class="hidden text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg transition">
+                        Batal Edit
+                    </button>
+                </div>
+
+                <form id="media-form" class="space-y-4" novalidate>
+                    <div>
+                        <label for="title" class="block text-sm font-medium text-slate-300 mb-1">Judul Media <span class="text-rose-400">*</span></label>
+                        <input id="title" name="title" type="text" placeholder="Contoh: Attack on Titan"
+                            class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500">
+                        <p id="error-title" class="text-rose-400 text-xs mt-1 min-h-[1rem]"></p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="type" class="block text-sm font-medium text-slate-300 mb-1">Jenis <span class="text-rose-400">*</span></label>
+                            <select id="type" name="type"
+                                class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-violet-500">
+                                <option value="">-- Pilih Jenis --</option>
+                                <option value="Anime">Anime</option>
+                                <option value="Drama">Drama</option>
+                                <option value="Manga">Manga</option>
+                                <option value="Light Novel">Light Novel</option>
+                            </select>
+                            <p id="error-type" class="text-rose-400 text-xs mt-1 min-h-[1rem]"></p>
+                        </div>
+
+                        <div>
+                            <label for="genre" class="block text-sm font-medium text-slate-300 mb-1">Genre <span class="text-rose-400">*</span></label>
+                            <input id="genre" name="genre" type="text" placeholder="Contoh: Fantasy"
+                                class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500">
+                            <p id="error-genre" class="text-rose-400 text-xs mt-1 min-h-[1rem]"></p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="duration" class="block text-sm font-medium text-slate-300 mb-1">Durasi (menit)</label>
+                            <input id="duration" name="duration" type="number" min="0" placeholder="120"
+                                class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500">
+                            <p id="error-duration" class="text-rose-400 text-xs mt-1 min-h-[1rem]"></p>
+                        </div>
+
+                        <div>
+                            <label for="release_year" class="block text-sm font-medium text-slate-300 mb-1">Tahun Rilis</label>
+                            <input id="release_year" name="release_year" type="number" min="1800" max="2036" placeholder="2026"
+                                class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500">
+                            <p id="error-release_year" class="text-rose-400 text-xs mt-1 min-h-[1rem]"></p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="description" class="block text-sm font-medium text-slate-300 mb-1">Deskripsi</label>
+                        <textarea id="description" name="description" rows="3" placeholder="Ringkasan singkat konten..."
+                            class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500"></textarea>
+                        <p id="error-description" class="text-rose-400 text-xs mt-1 min-h-[1rem]"></p>
+                    </div>
+
+                    <div>
+                        <label for="thumbnail" class="block text-sm font-medium text-slate-300 mb-1">
+                            Cover / Thumbnail (jpg, png, webp, maks 10MB)
+                        </label>
+                        <input id="thumbnail" name="thumbnail" type="file" accept="image/*"
+                            class="w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-violet-600 file:text-white hover:file:bg-violet-500 bg-slate-950 border border-slate-700 rounded-xl p-1.5">
+                        <p id="thumbnail-hint" class="text-xs text-slate-500 mt-1">Opsional saat tambah; saat edit, biarkan kosong untuk mempertahankan cover lama.</p>
+                        <p id="error-thumbnail" class="text-rose-400 text-xs mt-1 min-h-[1rem]"></p>
+
+                        <div id="thumbnail-preview-box" class="hidden mt-2 relative rounded-xl overflow-hidden border border-slate-700 bg-slate-950">
+                            <img id="thumbnail-preview-img" src="" alt="Preview Thumbnail" class="w-full h-40 object-cover">
+                        </div>
+                    </div>
+
+                    <button id="media-submit-btn" type="submit"
+                        class="w-full bg-violet-600 hover:bg-violet-500 text-white font-semibold py-2.5 px-4 rounded-xl text-sm transition disabled:opacity-50">
+                        Simpan Konten
+                    </button>
+                </form>
+            </section>
+
+            <!-- Daftar Konten Creator Studio -->
+            <section class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                    <h2 class="text-lg font-bold text-white">Daftar Konten Studio</h2>
+                    <div class="flex items-center gap-2">
+                        <label class="inline-flex items-center gap-2 text-xs text-slate-300 bg-slate-950 border border-slate-800 px-3 py-1.5 rounded-lg cursor-pointer">
+                            <input id="filter-mine" type="checkbox" class="rounded border-slate-600 text-violet-600">
+                            Hanya karya saya
+                        </label>
+                        <button id="studio-refresh-btn" type="button"
+                            class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 rounded-lg transition disabled:opacity-50">
+                            Muat Ulang
+                        </button>
+                    </div>
+                </div>
+
+                <form id="studio-search-form" class="flex gap-2">
+                    <input id="studio-search-input" type="text" placeholder="Cari judul di Creator Studio..."
+                        class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500">
+                    <button type="submit"
+                        class="bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium px-4 py-2 rounded-xl transition">
+                        Cari
+                    </button>
+                </form>
+
+                <p id="studio-status" class="text-sm text-slate-400">Memuat konten...</p>
+
+                <div id="studio-list" class="space-y-3"></div>
+
+                <div id="studio-pagination" class="flex items-center justify-center gap-3 pt-2"></div>
+            </section>
+        </div>
+    </main>
+
+    <script type="module" src="./js/creator-studio.js"></script>
+</body>
+</html>
